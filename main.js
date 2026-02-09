@@ -3,7 +3,6 @@
  * 
  * by lumipate
  * start date: 3 feb 2026
- * end date  : 
  * 
 */
 
@@ -39,7 +38,8 @@ Trello, Clickup, Jira)
 
 
 // CONSTANTS
-const taskList = [];
+const activeTaskArr = ['task1', 'task2', 'task3'];
+const finishedTaskArr = ['done1', 'done2', 'done3']
 
 
 
@@ -56,8 +56,7 @@ form.addEventListener('submit', action => action.preventDefault());
 // CONSTANTS 
 const add_task_button = document.querySelector('#add-task-button');
 const activeTaskList = document.querySelector('#active-task-list');
-const activeTask = document.querySelector('li');
-
+const delete_task_button = document.querySelector('.delete-task-button');
 // EVENT LISTENERS
 add_task_button.addEventListener('click', () => addTask());
 // activeTaskList.addEventListener('mouseover', () => hoverActiveTask());
@@ -66,32 +65,31 @@ add_task_button.addEventListener('click', () => addTask());
 
 // TESTS
 console.log('== Starting Mini To Do ==')
-const testString = document.createTextNode('test string');
 // add_task_button.addEventListener('click', () => console.log('button clicked'));
 
 // PREPARING NEW TASK
 
-function drawNewTask(){
-    const taskCard = document.querySelector("#active");
-    cont.innerHTML = `<h1>TO DO LIST</h1>
-    <h2>Welcome back ${userName}<br>`;
-}
+// function drawNewTask() {
+//     const taskCard = document.querySelector("#active");
+//     cont.innerHTML = `<h1>TO DO LIST</h1>
+//     <h2>Welcome back ${userName}<br>`;
+// }
 
 // CRUD
 
-function isValidTask(newTaskObject){
+function isValidTask(newTaskObject) {
     const minLength = 3;
     const maxLength = 32;
-    const valid = (newTaskObject.data.length <= maxLength) && (newTaskObject.data.length >= minLength); 
+    const valid = (newTaskObject.data.length <= maxLength) && (newTaskObject.data.length >= minLength);
     !valid && alert('task name must be between 3 and 32 characters')
     !valid && console.log('error adding new task')
-    return valid;    
+    return valid;
 }
 
 function addTask() {
     const taskInput = document.getElementById('task-name-input');
     const taskInText = taskInput.value;
-    const newLi = document.createElement('li');
+
     const newTaskObj = document.createTextNode(taskInText);
     const validInput = isValidTask(newTaskObj);
 
@@ -105,65 +103,48 @@ valid input:    ${validInput}
 `)
 
     if (validInput) {
-        newLi.appendChild(newTaskObj);
+        const newTaskTitleSpan = document.createElement('span');
+        newTaskTitleSpan.className = 'task-title';
+        newTaskTitleSpan.appendChild(newTaskObj);
+
+        newTaskTitleSpan.addEventListener('click', markDoneTask);
+
+        const deleteButton = document.createElement('button');
+        deleteButton.className = 'delete-task-button';
+        deleteButton.type = 'button';
+        deleteButton.textContent = '🗑';
+
+        deleteButton.addEventListener('click', deleteTask);
+
+        const newLi = document.createElement('li');
+        newLi.appendChild(newTaskTitleSpan);
+        newLi.appendChild(deleteButton);
+
+
         activeTaskList.appendChild(newLi);
         form.reset();
         console.log('>> task added successfully')
     }
 
-    
-
-
 }
 
 
-function removeTask(idLabel) {
 
-}
-
-// function hoverActiveTask(){
-//     const prevStyle = activeTask.style;
-//     activeTask.style.color = 'var(--important)';
-//     activeTask.style.fontWeight = '900';
-
-// }
-
-// mark done just moves it between lists
-// function markTaskDone() {
-//    activeTask.style =   
-
-
-// }
-
-// function addTask(){
-//
-// }
-
-
-/*
-
-function paintBgRed(id) {
-    const element=document.querySelector(`#${id}`)
-    element.innerText = 'clicked!';
-    element.style.backgroundColor='red';
-}
-
-function onEnter(id) {
-    const element = document.querySelector(`#${id}`)
-    element.innerText = 'hovered?'
+function markDoneTask(e) {
+    console.log('mark done clicked');
+    e.currentTarget.classList.toggle('task-done');
 }
 
 
-function onExit(id) {
-    const element = document.querySelector(`#${id}`)
-    element.innerText = 'interaja... de novo'
-    element.style.backgroundColor='green'
+function deleteTask(e) {
+    console.log('delete clicked')
+    const li = e.currentTarget.closest('li');
+    if (li) {
+        li.remove();
+    }
+    // const activeTask = document.querySelector('li');
+
+    // activeTask.onclick = function () { this.parentNode.removeChild(this); }
 }
 
-const area2 = document.querySelector('#area2');
 
-area2.addEventListener('click', () => paintBgRed('area2'));
-area2.addEventListener('mouseenter', () => onEnter('area2'));
-area2.addEventListener('mouseout', () => onExit());
-
-*/

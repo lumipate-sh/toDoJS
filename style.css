@@ -142,7 +142,7 @@ fieldset{
 }
 
 ul{
-    list-style-type: "☐ ";
+    /* list-style-type: "☐ "; */
 }
 
 li {
@@ -153,25 +153,33 @@ li {
 }
 
 li:hover{
-    list-style-type: "☑ ";
+    /* list-style-type: "☑ "; */
     color: var(--text-weak);
     text-decoration: line-through;
     cursor: pointer;
 }
+
+li .task-done{
+    /* list-style-type: "☑ "; */
+    color: var(--text-weak);
+    text-decoration: line-through;
+    cursor: pointer;
+}
+
 
 .task-title:hover {
   /* text-decoration: overline; */
   
 }
 
-#delete-task-button{
+.delete-task-button{
     color: var(--text);
     background-color: inherit;
     border: 0;
     font-size: 1.5rem;  
 }
 
-#delete-task-button:hover{
+.delete-task-button:hover{
     cursor: pointer;
     color: var(--important);
     /* font-weight: bold; */
