@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini To Do</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1 class="simple-header">MINI TO DO</h1>
+        <pre role="img" class="ascii-art" aria-label="stylized text in ascii art spelling Mini To Do">
+███╗   ███╗██╗███╗   ██╗██╗    ████████╗ ██████╗     ██████╗  ██████╗ 
+████╗ ████║██║████╗  ██║██║    ╚══██╔══╝██╔═══██╗    ██╔══██╗██╔═══██╗
+██╔████╔██║██║██╔██╗ ██║██║       ██║   ██║   ██║    ██║  ██║██║   ██║
+██║╚██╔╝██║██║██║╚██╗██║██║       ██║   ██║   ██║    ██║  ██║██║   ██║
+██║ ╚═╝ ██║██║██║ ╚████║██║       ██║   ╚██████╔╝    ██████╔╝╚██████╔╝
+╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝       ╚═╝    ╚═════╝     ╚═════╝  ╚═════╝ 
+</pre>
+    </header>
+
+    <main>
+        
+        <section class = 'new-to-do'>
+            <h2>New Task</h2>
+            <form id = 'task-input-section' class="box">
+                <fieldset>
+                    <label for="task-name-input">Name: </label>
+                    <br>
+                    <input type="text" id="task-name-input" placeholder="task name" maxlength="32">
+                    <br>
+                    <br>
+                    <input type="submit" class="submit-button" id="add-task-button" value="Add Task" ></input>
+                </fieldset>
+                
+            </form>
+        </section>
+
+        <section class = 'list-todos'>
+            <h2>Task List</h2>
+
+            <section class = 'active-tasks'>
+                <h3>Active Tasks</h3>
+
+                <ul id="active-task-list">
+                    
+                        <li>
+                            <span class="task-title">placeholder</span>
+                            <button type="button" id="delete-task-button">🗑</button>
+                        </li>
+                </ul>
+            
+            </section>
+
+            <section class = 'finished-tasks' id = 'finished-tasks'>
+                
+                <h3>Finished Tasks</h3>
+
+                <ul id="finished-task-list">
+                </ul>
+
+            </section>
+
+        </section>
+
+
+
+
+
+
+
+    </main>
+
+
+    <footer>
+        <p>MMXXVI lumipate</p>
+        <a href="https://hinokodo.itch.io/human-made"><img src="assets/hm_hand_black_circle_trans.svg" height="20px"></a>
+        
+    </footer>
+</body>
+</html>
